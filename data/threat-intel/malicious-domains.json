@@ -1,0 +1,43 @@
+{
+  "feedName": "SecurePage Local Malicious & Phishing Domain Indicators",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-07",
+  "description": "Local blocklist of known test malware/phishing indicators and reserved demo IOCs. Add custom entries via custom-blocklist.json.",
+  "domains": [
+    {
+      "domain": "malware.testing.google.test",
+      "classification": "Malware Test Indicator",
+      "severity": "Malicious",
+      "source": "Safe Browsing Test Standard",
+      "notes": "Standard non-harmful malware test indicator domain"
+    },
+    {
+      "domain": "phishing.testing.google.test",
+      "classification": "Phishing Test Indicator",
+      "severity": "Malicious",
+      "source": "Safe Browsing Test Standard",
+      "notes": "Standard non-harmful phishing test indicator domain"
+    },
+    {
+      "domain": "evil-phishing-test.example",
+      "classification": "Credential Phishing",
+      "severity": "Malicious",
+      "source": "SecurePage Local Demo Feed",
+      "notes": "RFC 2606 reserved demo malicious domain"
+    },
+    {
+      "domain": "ransomware-c2-test.example",
+      "classification": "Command & Control (C2)",
+      "severity": "Malicious",
+      "source": "SecurePage Local Demo Feed",
+      "notes": "RFC 2606 reserved demo C2 domain"
+    },
+    {
+      "domain": "suspicious-login-check.example",
+      "classification": "Suspicious Lookalike",
+      "severity": "Suspicious",
+      "source": "SecurePage Local Demo Feed",
+      "notes": "RFC 2606 reserved demo suspicious domain"
+    }
+  ]
+}

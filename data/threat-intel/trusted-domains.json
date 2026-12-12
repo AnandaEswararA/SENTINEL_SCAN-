@@ -1,0 +1,18 @@
+{
+  "feedName": "SecurePage Local Trusted Reference Domains",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-07",
+  "description": "Well-known reference domains for informational context only (not a security guarantee).",
+  "domains": [
+    "example.com",
+    "example.org",
+    "example.net",
+    "iana.org",
+    "w3.org",
+    "mozilla.org",
+    "github.com",
+    "cloudflare.com",
+    "web.dev",
+    "developer.mozilla.org"
+  ]
+}

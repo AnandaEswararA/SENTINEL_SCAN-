@@ -1,0 +1,55 @@
+{
+  "feedName": "SecurePage Local Heuristic & URL Signature Rules",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-07",
+  "highRiskTlds": [
+    ".tk",
+    ".ml",
+    ".ga",
+    ".cf",
+    ".gq",
+    ".zip",
+    ".mov"
+  ],
+  "phishingHostKeywords": [
+    "login-verify",
+    "verify-account",
+    "secure-update",
+    "wallet-connect-claim",
+    "signin-confirm",
+    "password-reset-urgent",
+    "banking-verify"
+  ],
+  "suspiciousPathPatterns": [
+    {
+      "id": "path-double-ext",
+      "pattern": "\\.(pdf|doc|docx|xls|jpg|png)\\.(exe|scr|bat|cmd|ps1|vbs|js)$",
+      "classification": "Double-Extension Executable Lure",
+      "severity": "Malicious",
+      "description": "URL path ends with a disguised double file extension."
+    },
+    {
+      "id": "path-executable-download",
+      "pattern": "\\.(exe|scr|bat|msi|hta|ps1)(\\?|$)",
+      "classification": "Direct Executable Payload URL",
+      "severity": "Suspicious",
+      "description": "URL points directly to a script or executable download."
+    },
+    {
+      "id": "path-encoded-payload",
+      "pattern": "(powershell|cmd\\.exe|/bin/sh|base64_decode|eval\\()",
+      "classification": "Suspicious Command / Payload Parameter",
+      "severity": "Suspicious",
+      "description": "URL path or query contains command execution indicators."
+    }
+  ],
+  "urlShortenerHosts": [
+    "bit.ly",
+    "tinyurl.com",
+    "t.co",
+    "goo.gl",
+    "ow.ly",
+    "is.gd",
+    "buff.ly"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "securepage",
+  "version": "2.0.0",
+  "description": "SecurePage - Website Performance & Security Analyzer powered by Google Lighthouse",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "chrome-launcher": "^1.1.0",
+    "chrome-remote-interface": "^0.34.0",
+    "cors": "^2.8.5",
+    "dotenv": "^18.0.10",
+    "express": "^4.18.2",
+    "lighthouse": "^12.0.0",
+    "mysql2": "^3.26.1"
+  }
+}

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecurePage &ndash; Website Security &amp; Speed Checker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="sp-header">
+    <a href="/" class="sp-brand" id="brandReset" title="SecurePage Home">
+      <svg class="sp-logo" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 4L8 10v13c0 10.6 6.8 19.7 16 22 9.2-2.3 16-11.4 16-22V10L24 4z" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
+        <path d="M18 24l4 4 8-9" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <div class="sp-brand-title">
+        <span class="sp-brand-name">SecurePage</span>
+        <span class="sp-brand-sub sp-hide-sm">Easy Website Security &amp; Speed Checker</span>
+      </div>
+    </a>
+
+    <div class="sp-header-actions">
+      <button type="button" class="sp-btn-link outlined sp-header-nav-btn" id="openFileScanBtn">File Malware Scanner</button>
+      <button type="button" class="sp-btn-link outlined sp-header-nav-btn" id="openExplorerBtn">Findings Explorer</button>
+      <button type="button" class="sp-btn-link outlined sp-header-nav-btn" id="openCompareBtn">Compare &amp; Trends</button>
+      <button type="button" class="sp-btn-link outlined sp-header-nav-btn" id="openHistoryBtn">Scan History</button>
+      <button type="button" class="sp-btn-link outlined hidden" id="exportPdfBtn">Security PDF</button>
+      <button type="button" class="sp-btn-link outlined hidden" id="exportSecHtmlBtn">Security HTML</button>
+      <button type="button" class="sp-btn-link outlined hidden" id="exportJsonBtn">Lighthouse JSON</button>
+      <button type="button" class="sp-btn-link outlined hidden" id="exportHtmlBtn">Lighthouse HTML</button>
+      <button type="button" class="sp-btn-link outlined hidden" id="copyLinkBtn">Copy Link</button>
+    </div>
+  </header>
+
+  <div class="sp-progress-track hidden" id="progressTrack">
+    <div class="sp-progress-bar"></div>
+  </div>
+
+  <section class="sp-search-section">
+    <span class="sp-hero-kicker">Website Safety Check + Google Lighthouse Speed Audit</span>
+    <h1 class="sp-hero-title">Check Your Website&apos;s Security &amp; Speed</h1>
+    <p class="sp-hero-subtitle">Quickly check your site&apos;s HTTPS safety, basic browser protections, cookie settings, common setup mistakes, and page speed &mdash; safely and without making any changes to your site.</p>
+
+    <form class="sp-search-form" id="searchForm" novalidate>
+      <div class="sp-input-row">
+        <div class="sp-input-wrap">
+          <input
+            type="url"
+            id="urlInput"
+            class="sp-url-input"
+            placeholder="Enter a website address you own or have permission to check (e.g., https://example.com)"
+            autocomplete="url"
+            aria-label="Enter target URL"
+          />
+          <button type="button" class="sp-clear-btn hidden" id="clearBtn" aria-label="Clear URL">&times;</button>
+        </div>
+        <button type="submit" class="sp-primary-btn" id="analyzeBtn">Run Security Check</button>
+        <button type="button" class="sp-cancel-btn hidden" id="cancelBtn">Cancel Scan</button>
+      </div>
+
+      <div class="sp-options-row">
+        <label class="sp-checkbox-label" title="Load the page once before testing if the site shows a quick bot or browser check">
+          <input type="checkbox" id="prewarmCheck" />
+          <span>Pre-load page first (helps if a site blocks automated checks)</span>
+        </label>
+
+        <span>Only scan sites you own or can test &middot; Read-only, safe checks</span>
+
+        <div>
+          <span>Demo:</span>
+          <button type="button" class="sp-chip" data-url="https://example.com">example.com</button>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <section class="sp-landing-info">
+    <div class="sp-info-grid">
+      <div class="sp-info-card">
+        <h3>HTTPS, Browser Protections &amp; Cookies</h3>
+        <p>Checks if your HTTPS lock is valid, whether visitors are sent to HTTPS automatically, and if your browser protections, cookies, and server setup have common mistakes.</p>
+      </div>
+      <div class="sp-info-card">
+        <h3>Easy Issue Search, Comparisons &amp; Reports</h3>
+        <p>Filter issues by importance, compare older vs newer scans to see what improved, and view copy-paste fixes with downloadable PDF and HTML reports.</p>
+      </div>
+      <div class="sp-info-card">
+        <h3>Website Speed &amp; Quality (Lighthouse)</h3>
+        <p>Runs Google Lighthouse 12.8.2 alongside the safety check to measure page loading speed, accessibility, best practices, and SEO.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="sp-nav-strip hidden" id="navStrip">
+    <div class="sp-nav-inner">
+      <div class="sp-tabs-group" role="tablist" aria-label="SecurePage sections">
+        <button type="button" class="sp-tab active" data-section="overview" id="secTabOverview">Security Overview</button>
+        <button type="button" class="sp-tab" data-section="threatintel" id="secTabThreatIntel">Threat Intel (Local Feeds)</button>
+        <button type="button" class="sp-tab" data-section="filescan" id="secTabFileScan">File Malware Scanner</button>
+        <button type="button" class="sp-tab" data-section="modules" id="secTabModules">SSL / Headers / Cookies / Tech</button>
+        <button type="button" class="sp-tab" data-section="explorer" id="secTabExplorer">Findings Explorer</button>
+        <button type="button" class="sp-tab" data-section="compare" id="secTabCompare">Compare &amp; Trends</button>
+        <button type="button" class="sp-tab" data-section="performance" id="secTabPerformance">Performance (Lighthouse)</button>
+        <button type="button" class="sp-tab" data-section="history" id="secTabHistory">Scan History</button>
+      </div>
+
+      <div class="sp-device-pill-group" id="strategyGroup" aria-label="Lighthouse strategy">
+        <button type="button" class="sp-device-btn active" id="tabMobile">
+          <svg viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
+          Mobile
+        </button>
+        <button type="button" class="sp-device-btn" id="tabDesktop">
+          <svg viewBox="0 0 24 24"><path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+          Desktop
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main class="sp-main hidden" id="mainContainer">
+    <div class="sp-loading-card hidden" id="loadingCard">
+      <div class="sp-spinner"></div>
+      <div class="sp-card-title" id="loadingTitle">Checking Website Security &amp; Speed...</div>
+      <p style="font-size:13px;color:var(--sp-text-muted);margin-top:6px;" id="loadingSub">
+        Checking HTTPS safety, browser protections, cookie settings, common setup mistakes, and page speed...
+      </p>
+    </div>
+
+    <div class="sp-error-banner hidden" id="errorBanner" role="alert">
+      <span style="font-size:18px;line-height:1;">&#9888;</span>
+      <div>
+        <strong>Notice:</strong>
+        <span id="errorText"></span>
+      </div>
+    </div>
+
+    <div class="sp-report-meta hidden" id="reportMeta">
+      <div>
+        <span class="sp-tested-label" id="reportTimestamp">Assessment timestamp</span>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="sp-tested-url" id="testedUrlLink"></a>
+      </div>
+      <div class="sp-meta-badges">
+        <span class="sp-meta-pill" id="reportStorageBadge">Session</span>
+        <span class="sp-meta-pill" id="reportEngineBadge">Lighthouse</span>
+        <span class="sp-meta-pill" id="reportPrewarmBadge">Cold Load</span>
+      </div>
+    </div>
+
+    <section id="panelOverview" class="hidden"></section>
+    <section id="panelThreatIntel" class="hidden"></section>
+    <section id="panelFileScan" class="hidden"></section>
+    <section id="panelModules" class="hidden"></section>
+    <section id="panelExplorer" class="hidden"></section>
+    <section id="panelCompare" class="hidden"></section>
+
+    <section id="panelPerformance" class="hidden">
+      <div class="sp-card">
+        <div class="sp-card-header">
+          <h2 class="sp-card-title">Supporting Performance Module (Google Lighthouse 12.8.2)</h2>
+          <span class="sp-meta-pill">Separate from Security Score</span>
+        </div>
+        <div class="sp-lh-container" id="lighthouseMount"></div>
+      </div>
+    </section>
+
+    <section id="panelHistory" class="hidden"></section>
+  </main>
+
+  <footer class="sp-footer">
+    SecurePage &ndash; Website Security &amp; Speed Checker &middot; Safe, Read-Only Checks &middot; Powered by Node.js &amp; Google Lighthouse
+  </footer>
+
+  <div class="sp-toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
